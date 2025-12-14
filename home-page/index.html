@@ -1,0 +1,238 @@
+<!-- phần home-page -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trang chủ</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <img src="/PNJ/Vector.png" alt="Logo" class="logo">
+            <span class="site-title">BlogSpace</span>
+        </div>
+        <div class="header-center">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search for articles">
+            <button class="search-btn" id="searchBtn"><span>&#128269;</span></button>
+        </div>
+        <div class="header-right">
+            <img src="../PNJ/avt.jpg" alt="Avatar" class="avatar" id="avatarBtn">
+            <div class="dropdown-menu" id="dropdownMenu">
+                <div class="dropdown-profile">
+                    <img src="avatar.jpg" alt="Avatar" class="dropdown-avatar">
+                    <div>
+                        <div class="dropdown-name">BlogSpace</div>
+                        <div class="dropdown-email">BlogSpace@gmail.com</div>
+                    </div>
+                    <span class="status-dot"></span>
+                </div>
+                <div class="dropdown-links">
+                    <a href="#">View profile</a>
+                    <a href="#">Update profile picture</a>
+                    <a href="#">Change password</a>
+                </div>
+                <div class="dropdown-logout">
+                    <a href="../authen/login/index.html">Log out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main>
+        <!-- Recent blog posts -->
+        <section>
+            <h2 class="main-section-title">Recent blog posts</h2>
+            <div class="main-featured-row">
+                <div class="main-featured-large">
+                    <img src="../PNJ/Image (1).png" alt="Blog main" class="main-featured-img">
+                    <div class="main-featured-date">Date: 2025-02-25</div>
+                    <div class="main-featured-title">A Productive Day at Work</div>
+                    <div class="main-featured-desc">Today was a really productive day at work. I managed to finish a report ahead of schedule and received positive feedback from my manager.</div>
+                    <div class="main-featured-category">
+                        <span class="main-category-badge">Daily Journal</span>
+                    </div>
+                </div>
+                <div class="main-featured-side">
+                    <div class="main-featured-side-item">
+                        <img src="../PNJ/Image (2).png" alt="Blog" class="main-featured-side-img">
+                        <div>
+                            <div class="main-featured-side-date">Date: 2025-02-24</div>
+                            <div class="main-featured-side-title">My First Job Interview Experience</div>
+                            <div class="main-featured-side-desc">I had my first job interview today! I was nervous at first, but as the conversation went on, I felt more confident.</div>
+                            <div class="main-featured-side-category">
+                                <span class="main-category-badge main-category-blue">Work & Career</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="main-featured-side-item">
+                        <img src="../PNJ/Image (4).png" alt="Blog" class="main-featured-side-img" style="margin-right: 15px;">
+                        <div>
+                            <div class="main-featured-side-date">Date: 2025-02-23</div>
+                            <div class="main-featured-side-title">Overthinking Everything</div>
+                            <div class="main-featured-side-desc">Lately, I have been overthinking everything, from small decisions to bigger life choices. I know I should trust myself.</div>
+                            <div class="main-featured-side-category">
+                                <span class="main-category-badge main-category-green">Personal Thoughts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add new article button -->
+        <div class="main-add-article">
+            <span class="main-add-article-text">ADD NEW ARTICLE</span>
+            <span class="main-add-article-icon">+</span>
+        </div>
+
+        <!-- Blog categories -->
+        <div class="main-categories">
+            <span class="main-category" onclick="filterByCategory('all')">All blog posts</span>
+            <span class="main-category" onclick="filterByCategory('Daily Journal')">Daily Journal</span>
+            <span class="main-category" onclick="filterByCategory('Work & Career')">Work & Career</span>
+            <span class="main-category" onclick="filterByCategory('Personal Thoughts')">Personal Thoughts</span>
+            <span class="main-category" onclick="filterByCategory('Emotions & Feelings')">Emotions & Feelings</span>
+        </div>
+
+        <!-- Blog post grid -->z
+        <div class="main-blog-grid" id="articleGrid">
+        
+        </div>
+
+        <!-- Add Article Modal -->
+        <div id="addArticleModal" class="add-article-backdrop">
+            <div class="add-article-modal">
+                <div class="add-article-header">
+                    <h2>📝 Add New Article</h2>
+                    <button id="closeAddArticle">&times;</button>
+                </div>
+                <form id="addArticleForm">
+                    <div class="form-group">
+                        <label for="title">Title:</label>
+                        <input type="text" id="title" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Article Categories:</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select category...</option>
+                            <option value="Daily Journal">Daily Journal</option>
+                            <option value="Work & Career">Work & Career</option>
+                            <option value="Personal Thoughts">Personal Thoughts</option>
+                            <option value="Emotions & Feelings">Emotions & Feelings</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Mood:</label>
+                        <div class="mood-options">
+                            <label class="mood-label">
+                                <input type="radio" name="mood" value="Happy" checked>
+                                <span class="mood-icon">😊</span>
+                                <span>Happy</span>
+                            </label>
+                            <label class="mood-label">
+                                <input type="radio" name="mood" value="Sad">
+                                <span class="mood-icon">😢</span>
+                                <span>Sad</span>
+                            </label>
+                            <label class="mood-label">
+                                <input type="radio" name="mood" value="Excited">
+                                <span class="mood-icon">🤩</span>
+                                <span>Excited</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="content">Content:</label>
+                        <textarea id="content" name="content" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Status:</label>
+                        <div class="status-options">
+                            <label class="status-label">
+                                <input type="radio" name="status" value="public" checked>
+                                <span>Public</span>
+                            </label>
+                            <label class="status-label">
+                                <input type="radio" name="status" value="private">
+                                <span>Private</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group file-upload">
+                        <label for="image" class="upload-label">
+                            <span class="upload-icon">📂</span>
+                            <span>Browse and choose the files you want<br>to upload from your computer</span>
+                        </label>
+                        <input type="text" id="image" name="image" required class="hidden-input">
+                    </div>
+                    <button type="submit" class="submit-btn">Add</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="main-pagination">
+            <button class="main-pagination-btn main-pagination-prev">&lt; Previous</button>
+            <button class="main-pagination-btn main-pagination-active">1</button>
+            <button class="main-pagination-btn">2</button>
+            <button class="main-pagination-btn">3</button>
+            <span class="main-pagination-ellipsis">...</span>
+            <button class="main-pagination-btn">8</button>
+            <button class="main-pagination-btn">9</button>
+            <button class="main-pagination-btn">10</button>
+            <button class="main-pagination-btn main-pagination-next">Next &gt;</button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-title">MY BLOG</div>
+                <div class="footer-about">
+                    <b>About Rareblocks</b>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nullam dictum aliquet accumsan porta lectus ridiculus in mattis. Netus sodales in volutpat ullamcorper amet adipiscing fermentum.</p>
+                </div>
+            </div>
+            <div class="footer-section">
+                <div class="footer-list-title">Company</div>
+                <ul>
+                    <li>About</li>
+                    <li>Features</li>
+                    <li>Works</li>
+                    <li>Career</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <div class="footer-list-title">Help</div>
+                <ul>
+                    <li>Customer Support</li>
+                    <li>Delivery Details</li>
+                    <li>Terms & Conditions</li>
+                    <li>Privacy Policy</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <div class="footer-list-title">Resources</div>
+                <ul>
+                    <li>Free eBooks</li>
+                    <li>Development Tutorial</li>
+                    <li>How to - Blog</li>
+                    <li>Youtube Playlist</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-social">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+    </footer>
+    <script src="/main.js"></script>
+    <script src="home.js"></script>
+</body>
+</html>
